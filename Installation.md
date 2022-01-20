@@ -299,6 +299,7 @@ Its suggested to use Automatic Provisioning for your first server, but you shoul
 * Right Click discord_servers, Select Rows to enter the table editor
 * Select Form Editor for easier data entry
 * Enter the following required data
+
 | name | value | description |
 | ------ | ------ | ------ |
 |serverid|1234567890|Copy the ID by right clicking your new server's icon in Discord and paste it in here|
@@ -321,3 +322,4 @@ Its suggested to use Automatic Provisioning for your first server, but you shoul
 
 [[/images/Screenshot_2021-07-15_022748.jpg]]<br/>
 Check your entries, Click Apply and Apply<br/>
+
