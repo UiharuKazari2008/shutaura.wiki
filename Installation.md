@@ -361,11 +361,11 @@ Anatomy of Channels:
 
 * Virtual Channels are covered in the administration guide
 * Classification are configured later before starting Sequenzia so you can ignore this now
-
-Anything not listed here is automatically generated, Example: description is pulled from Discord<br/>
-Create, Delete, and Modifications of channels are prorogated automatically<br/>
-System Channels should not have roles or watch folder unless you have a reason.</br>
-Permission are inherited from parents in discord to ease channel creation process, If you change a channels parent it will not overwrite its permissions if there are any set are requires a manual update. It will only inherit on creation<br/>
+* Anything not listed here is automatically generated, Example: description is pulled from Discord
+* Create, Delete, and Modifications of channels are prorogated automatically
+* System Channels should not have roles or watch folder unless you have a reason.
+* Permission are inherited from parents in discord to ease channel creation process
+  * If you change a channels parent it will not overwrite its permissions if there are any set are requires a manual update. It will only inherit on creation<br/>
 
 - Open the <code>kanmi_channels</code> table
 - Add roles
@@ -373,5 +373,5 @@ Permission are inherited from parents in discord to ease channel creation proces
   - root-fs should always have a watch folder and should be set to Data
 - Add a nice_name if desired.
 - You should have results like this, Apply and Apply<br/>
-[[/images/Screenshot_2021-07-15_232045.jpg]]]<br/>
+[[/images/Screenshot_2021-07-15_232045.jpg]]<br/>
 
