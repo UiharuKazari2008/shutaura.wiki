@@ -1,1 +1,1 @@
-Welcome to the kanmi wiki!
+Welcome to the Kanmi Framework wiki, your guide to setting up Sequenzia and administration! 
