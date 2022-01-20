@@ -109,7 +109,7 @@ apt-get install nodejs
 node -v
 ```
 
-If you run into issue with installation due to a 404 of the RabbitMQ repo, just comment out the line to disable it `nano /etc/apt/sources.list`
+If you run into issue with installation due to a 404 of the RabbitMQ repo, just comment out the line to disable it `nano /etc/apt/sources.list` as we wont need it after installation.
 
 # Discord
 Required steps to setup discord:<br/>
@@ -142,4 +142,48 @@ Here are some important things to consider:<br/>
 
 Your new server should look like the one bellow, Do not do anything with the server yet<br>
 [[/images/Web_capture_15-7-2021_14341_discord.jpeg|Bland Template Server]]
+
+## AuthWare
+Next, You will want to enable a server that contains members to be AuthWare enabled, this will provision users with the appropriate roles to access Sequenzia and its contents.
+Here are some important things to consider:<br/>
+
+* You can add this bot to any any existing server as long as you create the required roles
+* New servers must be registered with the database manually
+* Each AuthWare Server should each have similar Roles like bellow
+  * Framework - Bot Role that contains the AuthWare and Sequenzia Bots
+  * Admin Mode - Elevated User Status for Administration Tasks (For Elevation Feature) - Required for Data Storage Servers
+  * Manager - Elevate to Administrator Mode, and other admin functions - Required for Data Storage Servers
+  * Access - Allowed to Login - REQUIRED
+    * The named permissions that you would like to assign
+    * "Some Permission" Read - Read/View a group of channels
+    * "Some Permission" Write - Upload to a group of channels
+    * "Some Permission" Manage - Move/Delete from a group of channels
+  * The bot must have permissions above the administrator mode in order to elevation
+    * If you do not want the security of elevation then "Admin Mode" but Manager Role is still required
+
+Example of the Roles Layout:<br/>
+Use the Template Roles for permissions required<br/>
+[[/images/Web_capture_15-7-2021_15251_discord.jpeg|Auth Roles]]
+
+* Create the Discord Application for AuthWare - https://ptb.discord.com/developers/applications
+  * Set a name, Users will see this when they login
+  * Set a image, You can use the /assets/authware.png image for the application
+  * Set a description, users will see this in there Applications section of there account
+    * Example: Sequenzia-compatible Single Sign-on Authentication Interface
+    * [[/images/Web_capture_15-7-2021_1394_ptb.discord.jpeg|AuthWare Bot]]
+* Go to OAuth2
+  * Add Redirect
+  * https://<Public Domain Name or Local Server Hostname>/discord/callback
+  * If this is a local installation, add the port number (3000 is default)
+* Go to Bot
+  * Add Bot
+  * Copy Token to a notepad
+  * Disable Public Bot
+  * <b>You must enable both Privileged Gateway Intents</b>
+    * You are responsible for getting you instance of the Bot verified if you are installing this on more then 100 servers
+* Add the Bot to your Community Servers or your Data Server (for small deployments)
+  * Open a new tab and add the bot to your new data storage server: `https://discord.com/oauth2/authorize?client_id=123456789012345678&scope=bot+applications.commands`<br/>
+  * Replace `123456789012345678` with your Application ID<br/>
+  * [[/images/Web_capture_15-7-2021_151255_discord.jpeg|Autherise Bot]]
+Once Added to the Server add the bot to the Framework Role: Server Settings > Roles > Framework > Add Members > Select the Bot<br/>
 
