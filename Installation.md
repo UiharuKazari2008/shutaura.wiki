@@ -143,7 +143,7 @@ Here are some important things to consider:<br/>
 Your new server should look like the one bellow, Do not do anything with the server yet<br>
 [[/images/Web_capture_15-7-2021_14341_discord.jpeg|Bland Template Server]]
 
-## AuthWare
+## AuthWare Bot
 Next, You will want to enable a server that contains members to be AuthWare enabled, this will provision users with the appropriate roles to access Sequenzia and its contents.
 Here are some important things to consider:<br/>
 
@@ -186,4 +186,89 @@ Use the Template Roles for permissions required<br/>
   * Replace `123456789012345678` with your Application ID<br/>
   * [[/images/Web_capture_15-7-2021_151255_discord.jpeg|Autherise Bot]]
 Once Added to the Server add the bot to the Framework Role: Server Settings > Roles > Framework > Add Members > Select the Bot<br/>
+
+## Kanmi Bot
+Next, You will want to create and add the framework bots that will do all communications for data storage servers.<br/>
+Here are some important things to consider:<br/>
+* Do not add this to community servers, The Framework bot should only be installed in storage servers
+* Its important that you secure your account and access to the bot token.
+
+- Create the Discord Application for Framework - https://ptb.discord.com/developers/applications
+  - Set a name
+  - Set a image, You can use the /assets/framework.png image for the application
+  - [[/images/Web_capture_15-7-2021_05834_ptb.discord.jpeg|Framework Bot]]
+- Go to Bot
+  - Add Bot
+  - Copy Token to a notepad
+  - Disable Public Bot
+  - <b>You must enable both Privileged Gateway Intents</b>
+- Add the Bot to your Data Server
+  - Open a new tab and add the bot to your new data storage server: `https://discord.com/oauth2/authorize?client_id=123456789012345678&scope=bot+applications.commands`<br/>
+  - Replace `123456789012345678` with your Application ID<br/>
+  - [[/images/Web_capture_15-7-2021_14554_discord.jpeg|Authorise Bot]]
+ Once Added to the Server add the bot to the Framework Role: Server Settings > Roles > Framework > Add Members > Select the Bot
+
+# Framework Inital Configuration
+The Kanmi Framework is the base of Sequenzia and handles all of the record keeping and backend storage management.<br/>
+
+Download the Kanmi Framework Code from Discord or Sequenzia.moe<br/>
+Ensure you are in the folder you want the code to reside in.<br/>
+Download the latest copy of kanmi from https://discord.com/channels/814251446080897025/815218822805585921/<br/>
+```shell
+cd ~
+git clone https://github.com/UiharuKazari2008/kanmi/
+cd sequenzia-framework
+npm install
+```
+
+## Setup Configuration File
+Copy and open the Configuration file in a editor
+```shell
+cp example-config.json config.json
+nano config.json
+```
+
+Fill in the settings for this host, this file can be used on multiple hosts as long as the users, passwords, and IP addresses are valid:<br/>
+DO NOT COPY PASTE THIS CONFIG THIS IS A DEMO OF WHAT THE VALUES MEAN AND IS NOT A VALID JSON FILE</br>
+If I don't "<--" a value do not modify it unless you know what it is<br/>
+```json
+{
+    "SystemName": "Master", <-- This is a server name used for logging
+    "PublicURL" : "http://hostname/cds/files/", <-- This is the public base URL that will be used for file delivery, This must end with '/cds/files/' no exceptions.
+    "LogServer" : [],
+    "SQLServer" : "127.0.0.1", <-- Your MySQL Severs IP, FQDN/Hostnames are not recommended at all
+    "MQServer"  : "127.0.0.1", <-- Your RabbitMQ Severs IP, FQDN/Hostnames are not recommended at all
+    "SQLUsername" : "kanmi", <-- The MySQL username for this server you created earlier
+    "SQLPassword" : "MySecurePassword", <-- The MySQL password for this server you created earlier
+    "SQLDatabase" : "kanmi_system",
+    "MQUsername": "kanmi",  <-- The RabbitMQ username for this server you created earlier
+    "MQPassword": "MySecurePassword", <-- The RabbitMQ password for this server you created earlier
+    "Discord_Key": "ODY1MDk0NzM53aA3ODIyMDgw.YO_BQg.dmKkpK8GC3noRbBHk0GL07874hg", <-- Your Framework Bots Token
+    "Authware_Key": "ODY5MDk0NzM53aA4ODIyMDgw.YO_BQg.dmKkpK8GG3noRbBHk11L07874hg", <-- Your Authware Bots Token
+    "Discord_Out": "outbox.discord",
+    "Twitter_In": "inbox.twitter",
+    "Twitter_Out": "outbox.twitter",
+    "Pixiv_In": "inbox.pixiv",
+    "YouTube_In": "inbox.youtube",
+    "YouTube_Out": "outbox.youtube",
+    "Sequenzia_In": "inbox.sequenzia",
+    "FileWorker_In": "inbox.fileworker",
+    "DiscordHomeGuild": "1234567890", <-- Your primary data storage servers ID, aka the server you just made
+    "DiscordUser": "1",
+    "TwitterUser": "1",
+    "PixivUser": "1",
+    "YouTubeUser": "1",
+    "RSSAccount": "1",
+    "FlickrAccount": "1",
+    "PickupFolder": "./../pickup/", <-- Default, This is where a FileWorker will place its files and this must be accessible via Sequenzia
+    "WatchFolder_1": "./upload/", <-- Default, This is the primary watch folder for the FileWorker for Uploads
+    "TempFolder": "./temp/", <-- MUST END WITH /
+    "FW_Accepted_Images": [ "jpg","png","jpeg","jiff", "tiff", "gif" ],
+    "FW_Accepted_Videos": [ "mov","mp4","avi","mkv" ],
+    "FW_Accepted_Files": [ "jpg","png","jpeg","jiff","tiff","mov","mp4","avi","mkv","zip","rar","tar","exe","unitypackage","txt","blend" ],
+    "FW_Always_Keep_Original_Images": true,
+    "Discord_Radio_Enable": false,
+    "Discord_FSMgr_Enable": false  <-- Default, If you are using Sequenzia then leave this as is to save on resources
+}
+```
 
