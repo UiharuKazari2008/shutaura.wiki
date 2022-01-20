@@ -208,7 +208,7 @@ Here are some important things to consider:<br/>
   - [[/images/Web_capture_15-7-2021_14554_discord.jpeg|Authorise Bot]]
  Once Added to the Server add the bot to the Framework Role: Server Settings > Roles > Framework > Add Members > Select the Bot
 
-# Framework Inital Configuration
+# Inital Configuration
 The Kanmi Framework is the base of Sequenzia and handles all of the record keeping and backend storage management.<br/>
 
 Download the Kanmi Framework Code from Discord or Sequenzia.moe<br/>
@@ -272,3 +272,52 @@ If I don't "<--" a value do not modify it unless you know what it is<br/>
 }
 ```
 
+### FileWorker Requirements
+* Watch Folder - Folder that will be used to Directly Upload to a server
+** Config Value: WatchFolder_1
+* Pickup Folder - Folder that will contain unpacked files and should be accessible via Sequenzia
+** Config Value: PickupFolder
+
+## Setting up MySQL Workbench
+Open MySQL Workbench or any compatible MySQL management software<br/>
+Create a new connection with the + button on the homepage:<br/>
+Fill in the your hostname, Username, Password, and test connection. If successful then click OK<br/>
+[[/images/Screenshot_2021-07-15_020751.jpg]]]<br/>
+- Once added, click it on the homepage to launch
+- Select Schemas in the bottom left
+- Expand kanmi_system, then Tables
+
+# Provisioning
+It is required to provistion at least one server for storage
+## Automatic
+<b>At this time the setup script does not work and is being redesigned, please do manual confiuration</b>
+
+## Manual Provisioning
+Its suggested to use Automatic Provisioning for your first server, but you should read this to understand the table structures
+### Provisioning Servers
+#### Adding Storage Server
+* Right Click discord_servers, Select Rows to enter the table editor
+* Select Form Editor for easier data entry
+* Enter the following required data
+| name | value | description |
+| ------ | ------ | ------ |
+|serverid|1234567890|Copy the ID by right clicking your new server's icon in Discord and paste it in here|
+|position|0|This is the position of the server in sequenzia sidebar|
+|short_name|ABC|Max 3 letter name for the server that is used for designating the servers path name. (Ex: SEQ or D0)|
+|nice_name|Text|This is a Friendly Name that is displayed to end users (Optional)|
+|chid_system|1234567890|Copy the ID for "console" channel|
+|chid_filedata|1234567890|Copy the ID for "system-file-parity" channel, <b>This is a critical system channel do not change this for any good reason, this is linked to the server and serious data loss can occur if you change this or set it to the incorrect channel</b>|
+|chid_filecache|1234567890|Copy the ID for "system-cache" channel|
+|chid_archive|1234567890|Copy the ID for "archives-root" channel|
+|chid_archive_nsfw|1234567890|Copy the ID for "archives-nsfw" channel|
+|chid_download|1234567890|Copy the ID for "downloads" channel|
+|chid_download_video|1234567890|Copy the ID for "downloads" channel|
+|chid_msg_info|1234567890|Copy the ID for "info" channel|
+|chid_msg_warn|1234567890|Copy the ID for "warnings" channel|
+|chid_msg_err|1234567890|Copy the ID for "errors" channel|
+|chid_msg_crit|1234567890|Copy the ID for "critical" channel|
+|chid_msg_notif|1234567890|Copy the ID for "notifications" channel|
+|authware_enabled|0|Data Storage servers should not have AuthWare enabled|
+
+[[/images/Screenshot_2021-07-15_022748.jpg]]<br/>
+Check your entries, Click Apply and Apply<br/>
