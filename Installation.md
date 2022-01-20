@@ -323,3 +323,55 @@ Its suggested to use Automatic Provisioning for your first server, but you shoul
 [[/images/Screenshot_2021-07-15_022748.jpg]]<br/>
 Check your entries, Click Apply and Apply<br/>
 
+#### Adding AuthWare Enabled Servers
+To add a server that will only use AuthWare, You only need to set the following:<br/>
+
+| name | value | description |
+| ------ | ------ | ------ |
+|serverid|1234567890| |
+|position|Number| |
+|short_name|ABC| |
+|nice_name|Text|(Optional)|
+|authware_enabled|1| |
+|chid_msg_*| |Copy the primary servers values|
+
+If you ever want to convert a authware-only server to store data then you need t0 do the following:<br/>
+- Create the System Channels
+  - System Parity
+  - System Cache
+  - Downloads Channel
+    - Even if you don't use it, its still required
+  - Archives
+    - Even if you don't use it, its still required
+
+### Provisioning Channels
+You must next do the initial configuration of the existing channels and parents<br/>
+Anatomy of Channels:
+
+| name | value |
+| ------ | ------ |
+|virtual_cid|Used to merge multiple channels into one single channel|
+|classification|This is used to group types of channels together, Like "art", "photography", "cosplay", "music"|
+|watch_folder|Folder name that is used in the FileWorker Watchfolder to place files into|
+|role|<named>_read access role name in discord_permissions, You can use system permissions name like "user" and "admin"|
+|role_write|<named>_write access role name in discord_permissions, You can use system permissions name like "user" and "admin"|
+|role_manage|<named>_manage access role name in discord_permissions, You can use system permissions name like "user" and "admin"|
+|nice_name|Renames a channel in Sequenzia to this|
+|notify|Channel ID that will forward new uploads to as messages to notify users|
+
+* Virtual Channels are covered in the administration guide
+* Classification are configured later before starting Sequenzia so you can ignore this now
+
+Anything not listed here is automatically generated, Example: description is pulled from Discord<br/>
+Create, Delete, and Modifications of channels are prorogated automatically<br/>
+System Channels should not have roles or watch folder unless you have a reason.</br>
+Permission are inherited from parents in discord to ease channel creation process, If you change a channels parent it will not overwrite its permissions if there are any set are requires a manual update. It will only inherit on creation<br/>
+
+- Open the <code>kanmi_channels</code> table
+- Add roles
+- Add a watch folder for root-fs and tripcode as a test
+  - root-fs should always have a watch folder and should be set to Data
+- Add a nice_name if desired.
+- You should have results like this, Apply and Apply<br/>
+[[/images/Screenshot_2021-07-15_232045.jpg]]]<br/>
+
