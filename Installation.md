@@ -141,3 +141,5 @@ Here are some important things to consider:<br/>
   - If you don't, the automatic setup will not setup reaction actions and CMS will not work out the box.
 
 Your new server should look like the one bellow, Do not do anything with the server yet<br>
+[[/images/Web_capture_15-7-2021_14341_discord.jpeg|Bland Template Server]]
+
